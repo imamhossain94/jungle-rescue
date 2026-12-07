@@ -66,9 +66,13 @@ The whole game is one file. Download `index.html` and open it in a browser. Ther
 
 The only thing it loads from the internet is two fonts from Google Fonts (Shrikhand and Grandstander). Offline it falls back to system fonts and plays the same.
 
-### Host it on GitHub Pages
+### Hosting on GitHub Pages
 
-1. Put `index.html` in the root of the repository.
+The live copy at https://imamhossain94.github.io/jungle-rescue/ is served by GitHub Pages from the `gh-pages` branch. On every push to `main`, the [publish workflow](.github/workflows/publish.yml) moves `gh-pages` to the same commit, and the site updates a minute or so later. Don't commit to `gh-pages` directly, because the next push to `main` replaces it.
+
+To host your own copy:
+
+1. Put `index.html` in the root of a repository.
 2. In the repository, open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, pick the `main` branch and the `/ (root)` folder, and save.
 4. A minute or so later the game is live at `https://<your-username>.github.io/<repo-name>/`.

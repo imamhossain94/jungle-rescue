@@ -1,0 +1,28 @@
+name: Publish to GitHub Pages
+
+# GitHub Pages serves the game from the gh-pages branch.
+# This job points gh-pages at the newest commit on main, so every push to main goes live.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Point gh-pages at this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/gh-pages" \
+            -f sha="$GITHUB_SHA" -F force=true \
+          || gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref=refs/heads/gh-pages -f sha="$GITHUB_SHA"
